@@ -28,9 +28,42 @@ src/app/         # Next.js App Router - server components by default
   layout.tsx     # Root layout with metadata and Geist fonts
   page.tsx       # Home page
   globals.css    # Tailwind styles and CSS custom properties
+src/lib/actions/ # Server actions for backend operations
 ```
 
 Uses `@/*` path alias for imports from `src/`.
+
+### Server Actions vs API Routes
+
+**Always prefer Server Actions over API Routes** for backend calls from the frontend.
+
+Use Server Actions (`"use server"`) for:
+- Form submissions and mutations
+- Data fetching from client components
+- Triggering background jobs (e.g., Trigger.dev)
+- Any internal frontend-to-backend communication
+
+Use API Routes (`app/api/`) only for:
+- Webhooks from external services (Clerk, Stripe, etc.)
+- Public API endpoints for third-party access
+- MCP server endpoints
+- OAuth callbacks
+
+**Example pattern:**
+```typescript
+// src/lib/actions/sync.ts
+"use server";
+
+import { auth } from "@clerk/nextjs/server";
+
+export async function syncEpisodeAction(episodeId: string) {
+  const { userId } = await auth();
+  if (!userId) return { error: "Unauthorized" };
+  
+  // Trigger background job, update database, etc.
+  return { success: true };
+}
+```
 
 ## TypeScript
 
