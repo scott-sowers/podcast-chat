@@ -1,16 +1,12 @@
-import { ChromaClient } from "chromadb";
+import { CloudClient } from "chromadb";
 import { OpenAIEmbeddingFunction } from "@chroma-core/openai";
 
 const COLLECTION_NAME = "podcast-transcripts";
 
-const client = new ChromaClient({
-  path: process.env.CHROMA_URL!,
-  auth: {
-    provider: "token",
-    credentials: process.env.CHROMA_API_KEY!,
-  },
-  tenant: process.env.CHROMA_TENANT,
-  database: process.env.CHROMA_DATABASE,
+const client = new CloudClient({
+  tenant: process.env.CHROMA_TENANT!,
+  database: process.env.CHROMA_DATABASE!,
+  apiKey: process.env.CHROMA_API_KEY!,
 });
 
 const embeddingFunction = new OpenAIEmbeddingFunction({

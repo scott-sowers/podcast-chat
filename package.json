@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "trigger:dev": "npx @trigger.dev/cli@latest dev"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.1",
